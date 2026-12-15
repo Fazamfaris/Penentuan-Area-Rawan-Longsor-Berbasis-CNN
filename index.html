@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1a2b">
+<title>Penentuan Area Rawan Longsor Berbasis CNN — Kabupaten Pacitan</title>
+<link rel="stylesheet" href="css/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="map" aria-label="Peta kerawanan longsor Kabupaten Pacitan"></div>
+
+<aside id="panel" aria-label="Panel lapisan dan legenda">
+  <header class="p-head">
+    <img class="logo" src="data/logo.png" alt="" onerror="this.remove()">
+    <div class="p-titles">
+      <h1 id="app-title">Penentuan Area Rawan Longsor Berbasis CNN</h1>
+      <p id="app-sub">Kelompok 1 · Kabupaten Pacitan</p>
+    </div>
+    <button id="btn-collapse" class="icon-btn" type="button" aria-expanded="true" aria-controls="p-body" title="Ciutkan / buka panel">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <div id="p-body" class="p-body">
+    <section class="block">
+      <h2>Peta dasar</h2>
+      <div class="seg" role="radiogroup" aria-label="Peta dasar">
+        <button type="button" role="radio" data-base="sat" aria-checked="true" class="on">Google Satelit</button>
+        <button type="button" role="radio" data-base="osm" aria-checked="false">OpenStreetMap</button>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="h-row"><h2>Lapisan &amp; legenda</h2><button id="btn-hide-all" class="link-btn" type="button">Sembunyikan semua</button></div>
+      <div id="layer-list"></div>
+    </section>
+
+    <section class="block">
+      <button id="btn-about" class="about-btn" type="button" aria-expanded="false" aria-controls="about-box">
+        <span>Tentang peta &amp; sumber data</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div id="about-box" class="about" hidden></div>
+    </section>
+  </div>
+</aside>
+
+<div id="tools" class="tools">
+  <button id="z-in" type="button" aria-label="Perbesar">+</button>
+  <button id="z-out" type="button" aria-label="Perkecil">−</button>
+  <button id="z-home" type="button">Pacitan</button>
+  <button id="z-measure" type="button" aria-pressed="false">Ukur jarak</button>
+</div>
+
+<div id="measure" class="measure" hidden>
+  <span id="measure-text">Klik peta untuk mulai mengukur</span>
+  <button id="measure-undo" type="button">Urungkan</button>
+  <button id="measure-clear" type="button">Selesai</button>
+</div>
+
+<div id="coords" class="coords" aria-hidden="true"></div>
+<div id="busy" class="busy" hidden>Memuat lapisan…</div>
+
+<noscript><p class="noscript">Peta ini memerlukan JavaScript.</p></noscript>
+
+<script src="js/leaflet.js"></script>
+<script src="data/layers.js"></script>
+<script src="data/titik_longsor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
